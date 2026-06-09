@@ -5,6 +5,7 @@ import { useState } from "react";
 import Message from "./components/Message";
 
 const imagePath = faker.image.url();
+const name2 = faker.person.fullName();
 
 const App = () => {
   const [messages, setMessages] = useState([]);
@@ -13,7 +14,9 @@ const App = () => {
   return (
     <>
       <div className="header">
-        <h1>{name1}</h1>
+        <p className="titleNames">
+          {name1} & {name2}
+        </p>
         <img src={imagePath} className="image" />
       </div>
       {messages.map((message, index) => (
@@ -21,7 +24,8 @@ const App = () => {
         <Message key={index} text={message.text} time={message.time} />
       ))}
       {replyMessages.map((reply, index) => (
-        <div className="alignRight">
+        <div className="alignEnd">
+          <p>{name2}</p>
           <p className="reply">{reply}</p>
         </div>
       ))}
