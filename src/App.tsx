@@ -1,31 +1,65 @@
+import "./App.css";
+import { faker } from "@faker-js/faker";
+import { name1 } from "./components/Message";
 import { useState } from "react";
+import Message from "./components/Message";
 
-const Message = ({ text }) => {
-  return (
-    <>
-      <p>{text}</p>
-    </>
-  );
-};
+const imagePath = faker.image.url();
 
 const App = () => {
-  // const messages = ["Argentina", "Bolivia", "Cambodia"];
   const [messages, setMessages] = useState([]);
+  const [replyMessages, setReplyMessages] = useState([]);
+
   return (
     <>
-      <h1>Chat Room</h1>
-      <h2>Talk with your friends here, And have fun!</h2>
-      {
-        //JS code
-        messages.map((message) => (
-          <Message text={message} />
-        ))
-      }
-
-      <div className="sectioner">
-        <input type="text" />
-        <button>Send</button>
+      <div className="header">
+        <h1>{name1}</h1>
+        <img src={imagePath} className="image" />
       </div>
+      {messages.map((message, index) => (
+        // @ts-expect-error
+        <Message key={index} text={message.text} time={message.time} />
+      ))}
+      {replyMessages.map((reply, index) => (
+        <div className="alignRight">
+          <p className="reply">{reply}</p>
+        </div>
+      ))}
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          //Determine what the new message is
+          const new_message = event.target.incoming_text.value;
+          const newMessage = {
+            text: new_message,
+            time: new Date().toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+          //Add the new message to the message state
+          // @ts-expect-error
+          setMessages([...messages, newMessage]);
+          let replyText = "";
+          if (new_message == "hello") {
+            replyText = "Hey, how's everything?";
+          } else if (new_message == "Good, and you?") {
+            replyText = "Fine, how is college?";
+          } else {
+            replyText = "Stay tuned!";
+          }
+          // @ts-expect-error
+          setReplyMessages([...replyMessages, replyText]);
+          //note: this is not the best practice but it is working
+          // @ts-expect-error
+          document.getElementById("incoming_text").value = "";
+        }}
+      >
+        <div>
+          <input type="text" name="incoming_text" id="incoming_text" />
+          <button type="submit">Send</button>
+        </div>
+      </form>
     </>
   );
 };
